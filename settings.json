@@ -1,9 +1,11 @@
 {
   "lastChangelogVersion": "0.75.5",
-  "defaultProvider": "deepseek",
-  "defaultModel": "deepseek-v4-flash",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.3-codex",
   "defaultThinkingLevel": "high",
-  "npmCommand": ["bun"],
+  "npmCommand": [
+    "bun"
+  ],
   "packages": [
     "git:github.com/capyup/pi-rtk",
     "extensions/omni",
@@ -16,6 +18,8 @@
     "npm:pi-multiagent",
     "npm:pi-rtk-optimizer",
     "npm:pi-json-tools",
-    "npm:@juicesharp/rpiv-todo"
-  ]
+    "npm:@juicesharp/rpiv-todo",
+    "git:github.com/ruizrica/agent-pi"
+  ],
+  "theme": "midnight-ocean"
 }

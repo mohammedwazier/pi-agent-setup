@@ -3,7 +3,7 @@
     "local-llama": {
       "baseUrl": "http://100.64.0.5:8001/v1",
       "api": "openai-completions",
-      "apiKey": "",
+      "apiKey": "tesitng-api-key",
       "models": [
         {
           "id": "Qwen2.5-Coder-14B",
