@@ -1,0 +1,21 @@
+{
+  "lastChangelogVersion": "0.75.5",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-v4-flash",
+  "defaultThinkingLevel": "high",
+  "npmCommand": ["bun"],
+  "packages": [
+    "git:github.com/capyup/pi-rtk",
+    "extensions/omni",
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    "npm:pi-hermes-memory",
+    "npm:pi-autoresearch",
+    "npm:context-mode",
+    "npm:pi-claude-style-tools",
+    "npm:pi-multiagent",
+    "npm:pi-rtk-optimizer",
+    "npm:pi-json-tools",
+    "npm:@juicesharp/rpiv-todo"
+  ]
+}
