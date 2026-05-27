@@ -1,174 +1,140 @@
 # Pi Agent Setup
 
-> Satu folder buat setup pi agent dari fresh machine sampai jadi kaya sekarang.
+> Everything you need to set up [Pi Coding Agent](https://github.com/earendil-works/pi-coding-agent) on a fresh machine — configs, skills, agents, themes, and a one-command bootstrap script.
 
-## 📁 Struktur Folder
+## 📁 What's Inside
 
 ```
 pi-agent-setup/
-├── README.md              ← ini
-├── bootstrap.sh           ← auto-setup script (9 langkah)
-├── settings.json          ← pi agent config (provider, model, packages, dll)
+├── README.md              ← this file
+├── bootstrap.sh           ← one-command setup (9 steps)
+├── settings.json          ← pi agent config (provider, model, packages, etc.)
 ├── models.json            ← custom local model provider (Qwen via llama.cpp)
-├── skills/                ← 20+ custom skills (from agent-pi)
+├── skills/                ← 20+ custom skills
 │   ├── bun-over-npm/
 │   ├── agent-browser/
 │   ├── qa-automation/
 │   ├── autoresearch/
-│   ├── expo-*/            ← Expo dev skills (7 skills)
+│   ├── expo-*/            ← Expo dev skills (7)
 │   └── ...
-├── agents/                ← 20+ agent configs (builder, reviewer, tester, dll)
+├── agents/                ← 20+ agent configs (builder, reviewer, tester, etc.)
 │   ├── builder.md
 │   ├── reviewer.md
 │   ├── copilot-agent.md
 │   ├── agent-chain.yaml
 │   └── ...
-├── themes/                ← 11 terminal themes (catppuccin, dracula, nord, dll)
+├── themes/                ← 11 terminal themes
 │   ├── catppuccin-mocha.json
 │   ├── dracula.json
 │   └── ...
 └── extensions/
-    └── omni/
-        ├── index.ts       ← OMNI semantic output distillation extension
+    └── omni/              ← OMNI semantic output distillation
+        ├── index.ts
         └── package.json
 ```
 
-## ⚡ Yang Diinstall
+---
 
-| Package | Fungsi |
-|---------|--------|
-| **pi-rtk** | CLI proxy buat hemat token output (git, cargo, ls, dll) |
-| **pi-subagents** | Delegasi task ke sub-agent (chain, parallel, dll) |
-| **pi-web-access** | Web search, fetch content, research tools |
-| **pi-hermes-memory** | Memory/persistent context |
-| **pi-autoresearch** | Auto research capability |
-| **context-mode** | Context management |
+## ⚡ Installed Packages
+
+| Package | Purpose |
+|---------|---------|
+| **pi-rtk** | CLI proxy that reduces token usage (git, cargo, ls, etc.) |
+| **pi-subagents** | Task delegation to sub-agents (chain, parallel, etc.) |
+| **pi-web-access** | Web search, content fetching, research tools |
+| **pi-hermes-memory** | Persistent memory / context |
+| **pi-autoresearch** | Autonomous research loops |
+| **context-mode** | Context management & indexing |
+| **pi-claude-style-tools** | Claude-style tool integrations |
+| **pi-multiagent** | Multi-agent orchestration |
+| **pi-rtk-optimizer** | RTK output optimization |
+| **pi-json-tools** | JSON utilities |
+| **rpiv-todo** | Task/todo management |
 
 ### Custom Skills (20+)
 
-| Skill | Fungsi |
-|-------|--------|
-| **bun-over-npm** | Auto-ganti semua `npm` command ke `bun` |
-| **agent-browser** | Browsing & web testing capability |
-| **agent-memory** | Persistent memory management |
+| Skill | Purpose |
+|-------|---------|
+| **bun-over-npm** | Auto-replace `npm` commands with `bun` |
+| **agent-browser** | Browser-based testing & automation |
 | **autoresearch** | Autonomous experiment loops |
-| **qa-automation** | Automated QA/testing workflows |
+| **qa-automation** | Automated QA & testing workflows |
 | **just-bash** | Shell/bash execution patterns |
-| **nano-banana** | Lightweight Banana SDK integration |
+| **nano-banana** | Image generation via Banana SDK |
 | **slack-web** | Slack webhook & messaging |
+| **building-native-ui** | Native UI component patterns |
 | **expo-*** (7) | Expo deployment, dev client, UI, CICD, etc. |
 
 ### Agent Configs (20+)
 
-| Agent | Fungsi |
-|-------|--------|
-| **builder** | Code generation & building |
+| Agent | Role |
+|-------|------|
+| **builder** | Code generation |
 | **reviewer** | Code review & feedback |
 | **tester** | Test generation & validation |
-| **documenter** | Documentation generation |
+| **documenter** | Documentation |
 | **planner** | Task planning & decomposition |
 | **copilot-agent** | General coding assistant |
 | **herald** | Announcements & notifications |
-| **knight** | Security guard & defense |
-| **paladin** | Validation & enforcement |
-| **ranger** | Exploration & reconnaissance |
+| **knight** | Security scanning |
+| **paladin** | Security remediation |
+| **ranger** | Code exploration |
 | **warden** | Monitoring & oversight |
 | **scout** | Discovery & search |
-| **red-team** | Security testing (adversarial) |
-| **agent-chain.yaml** / **pipeline-team.yaml** | Multi-agent chains & pipelines |
+| **red-team** | Adversarial security testing |
+| **network-scout** | Network reconnaissance |
+| **security-news-analyst** | Security advisory analysis |
+| **port-scan-analyst** | Port scan analysis |
 
 ### Themes (11)
 
-| Theme |
-|-------|
-| catppuccin-mocha, cyberpunk, dracula, everforest, gruvbox, midnight-ocean, nord, ocean-breeze, rose-pine, synthwave, tokyo-night |
-
-### Custom Extensions
-
-| Extension | Fungsi |
-|-----------|--------|
-| **omni** | OMNI semantic output distillation (filter tool output biar lebih ringkas) |
-
-### Settings Key
-
-| Setting | Value |
-|---------|-------|
-| `defaultProvider` | `deepseek` |
-| `defaultModel` | `deepseek-v4-flash` |
-| `defaultThinkingLevel` | `high` |
-| `npmCommand` | `["bun"]` |
-
-### Custom Provider (Local Model)
-
-| Provider | Model | Endpoint |
-|----------|-------|----------|
-| `local-llama` | `Qwen2.5-Coder-14B` | `http://100.64.0.5:8001/v1` |
-
-Llama.cpp server via OpenAI-compatible API. No API key needed. 32K context window. Cost: $0 (local).
+catppuccin-mocha · cyberpunk · dracula · everforest · gruvbox · midnight-ocean · nord · ocean-breeze · rose-pine · synthwave · tokyo-night
 
 ---
 
-## 🚀 Step-by-Step Integrasi (Fresh Machine)
+## 🚀 Quick Start
 
 ### Prerequisites
 
 - **Linux / macOS / WSL**
 - **Internet connection**
-- **Git** (buat clone repo ini)
-- **sudo access** (optional, cuma kalo perlu install system packages)
+- **Git**
 
-### Step 1: Install Bun
+### 1. Install Bun
 
-Bun dipake sebagai package manager buat install pi dan semua packages.
+Follow the official instructions at **[bun.sh](https://bun.sh)** to install Bun, then verify:
 
 ```bash
-curl -fsSL https://bun.sh/install | bash
+bun --version   # should be >= 1.3.x
 ```
 
-Tutup dan buka terminal lagi (atau `source ~/.bashrc`).
-
-Verifikasi:
-```bash
-bun --version   # harusnya >= 1.3.x
-```
-
-### Step 2: Clone Setup Repo
+### 2. Clone & Bootstrap
 
 ```bash
-git clone <url-repo-ini> pi-agent-setup
+git clone https://github.com/mohammedwazier/pi-agent-setup.git
 cd pi-agent-setup
+chmod +x bootstrap.sh && ./bootstrap.sh
 ```
 
-### Step 3: Jalanin Bootstrap
-
-```bash
-chmod +x bootstrap.sh
-./bootstrap.sh
-```
-
-Script ini bakal:
-1. ✅ Cek bun & git udah terinstall
-2. ✅ Install pi agent secara global (`bun install -g @earendil-works/pi-coding-agent`)
-3. ✅ Copy `settings.json` & `models.json` ke `~/.pi/agent/`
-4. ✅ Copy 20+ custom skills ke `~/.pi/agent/skills/`
-5. ✅ Copy custom extensions ke `~/.pi/agent/extensions/`
-6. ✅ Copy 11 themes ke `~/.pi/themes/`
-7. ✅ Copy 20+ agent configs ke `~/.pi/agent/agents/`
-8. ✅ Install semua pi packages (rtk, subagents, web-access, dll)
+The bootstrap script will:
+1. ✅ Verify bun & git are installed
+2. ✅ Install Pi Agent globally
+3. ✅ Copy `settings.json` & `models.json` to `~/.pi/agent/`
+4. ✅ Copy 20+ custom skills to `~/.pi/agent/skills/`
+5. ✅ Copy custom extensions to `~/.pi/agent/extensions/`
+6. ✅ Copy 11 themes to `~/.pi/themes/`
+7. ✅ Copy 20+ agent configs to `~/.pi/agent/agents/`
+8. ✅ Install all Pi packages
 9. ✅ Verify installation
 
-### Step 4: Setup API Key
+### 3. Configure API Key
 
 ```bash
-pi provider set deepseek <api-key>
+pi provider set deepseek <your-api-key>
 ```
 
-Atau edit manual:
-```bash
-nano ~/.pi/agent/auth.json
-```
+Or edit `~/.pi/agent/auth.json` manually:
 
-Format auth.json:
 ```json
 {
   "deepseek": {
@@ -178,23 +144,16 @@ Format auth.json:
 }
 ```
 
-### Step 5: Verifikasi
+### 4. Choose a Model
 
-```bash
-pi list           # cek semua packages terinstall
-pi --version      # harus 0.75.5
-```
+Inside Pi, type `/model` to switch models.
 
-### Step 6: Pilih Model
+| Provider | Model | Best For |
+|----------|-------|----------|
+| `deepseek` | `deepseek-v4-flash` | Default — fast, online |
+| `local-llama` | `Qwen2.5-Coder-14B` | Local coding, free, offline |
 
-Di dalem pi, ketik `/model` buat ganti model.
-
-| Provider | Model | Cocok buat |
-|----------|-------|------------|
-| `deepseek` | `deepseek-v4-flash` | Default — cepet, online |
-| `local-llama` | `Qwen2.5-Coder-14B` | Coding lokal, gratis, offline |
-
-### Step 7: Mulai Pake
+### 5. Start
 
 ```bash
 pi
@@ -204,25 +163,22 @@ pi
 
 ## 🔧 Manual Setup (Without Bootstrap)
 
-Kalo mau setup step-by-step manual:
-
 ```bash
-# 1. Install bun
-curl -fsSL https://bun.sh/install | bash
+# 1. Install Bun — see https://bun.sh
 
-# 2. Install pi global
+# 2. Install Pi globally
 bun install -g @earendil-works/pi-coding-agent
 
-# 3. Setup config dir
-mkdir -p ~/.pi/agent/skills ~/.pi/agent/extensions
+# 3. Set up config directories
+mkdir -p ~/.pi/agent/skills ~/.pi/agent/extensions ~/.pi/themes ~/.pi/agent/agents
 
-# 4. Copy config
+# 4. Copy configs
 cp settings.json ~/.pi/agent/settings.json
-cp models.json ~/.pi/agent/models.json          # custom local model provider
+cp models.json ~/.pi/agent/models.json
 cp -r skills/* ~/.pi/agent/skills/
 cp -r extensions/* ~/.pi/agent/extensions/
-cp themes/*.json ~/.pi/themes/                  # 11 themes
-cp agents/*.md agents/*.yaml agents/*.json ~/.pi/agent/agents/  # 20+ agent configs
+cp themes/*.json ~/.pi/themes/
+cp agents/*.md agents/*.yaml agents/*.json ~/.pi/agent/agents/
 
 # 5. Install packages
 pi install git:github.com/capyup/pi-rtk
@@ -237,25 +193,26 @@ pi install npm:pi-rtk-optimizer
 pi install npm:pi-json-tools
 pi install npm:@juicesharp/rpiv-todo
 
-# 6. Setup API key
-pi provider set deepseek <your-key>
+# 6. Set API key
+pi provider set deepseek <your-api-key>
 ```
 
 ---
 
-## 🔄 Update Pi
+## 🔄 Updating
 
 ```bash
-pi update              # update pi + packages
-pi update --self       # update pi aja
+pi update                 # update pi + packages
+pi update --self          # update pi only
 pi update --self --force  # force reinstall
 ```
 
 ---
 
-## 📝 Catatan
+## 📝 Notes
 
-- **Auth file** (`auth.json`) **tidak** termasuk di folder ini — isi API key sendiri
-- **Sessions** (`~/.pi/agent/sessions/`) juga gak diinclude
-- **pi-rtk** diambil dari git, sisanya dari npm
-- Settings pake **deepseek** sebagai default provider — ganti kalo mau pake provider lain
+- **API keys** are NOT included in this repo — configure your own via `pi provider set`
+- **Session data** (`~/.pi/agent/sessions/`) is not included
+- **pi-rtk** is installed from Git; everything else from npm
+- Default provider is **DeepSeek** — change via `/model` or edit `settings.json`
+- The **local-llama** provider points to a local llama.cpp server at `http://100.64.0.5:8001/v1` — adjust the endpoint in `models.json` if yours differs
